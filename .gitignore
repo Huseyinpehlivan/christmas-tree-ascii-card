@@ -1,0 +1,13 @@
+# Runtime card storage & rate-limit data
+data/
+yenilyil-data/
+
+# Optional custom MP3 tracks (drop your own 1.mp3..11.mp3 locally or on server)
+mp3/*.mp3
+
+# Unused raw audio & logs
+carol.m4a
+*.log
+*.zip
+.DS_Store
+Thumbs.db

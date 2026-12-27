@@ -1,0 +1,10 @@
+Third-Party Attributions & Notices
+==================================
+
+1. Original 3D ASCII Christmas Tree Concept & GLSL Shaders ("The Christmas Code")
+   Inspired by and ported from the Python/OpenGL project by Luca Radez (@luca_radez).
+   Original notice: "Use it, change it, post what you make with it. Please don't sell these files as they are."
+
+2. JetBrains Mono Font (`fonts/`)
+   Licensed under the SIL Open Font License 1.1.
+   See `fonts/OFL.txt` for the full license text.

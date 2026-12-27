@@ -1,0 +1,32 @@
+name: PHP & Security Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+
+      - name: PHP syntax check
+        run: |
+          for f in index.php api.php storage.php cleanup.php; do
+            php -l "$f"
+          done
+
+      - name: Verify CLI cleanup script
+        run: |
+          mkdir -p /tmp/test-yenilyil-data/cards
+          printf '{"id":"expiredtest1","title":"TEST","expires_at":1000}' > /tmp/test-yenilyil-data/cards/expiredtest1.json
+          YENILYIL_DATA_DIR=/tmp/test-yenilyil-data php cleanup.php
+          test ! -f /tmp/test-yenilyil-data/cards/expiredtest1.json
